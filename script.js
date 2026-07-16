@@ -9,7 +9,9 @@ const formContainer = document.getElementById("form-container");
 const cardContainer = document.querySelector(".card-container");
 
 
-newCardBtn.addEventListener("click", createForm);
+newCardBtn.addEventListener("click", () => {
+  createForm()
+});
 clearBtn.addEventListener("click", clearCards);
 editBtn.addEventListener("click", function (e) {
   e.preventDefault();
@@ -20,6 +22,7 @@ editBtn.addEventListener("click", function (e) {
 let editingCard = null; // Variable to keep track of the card being edited
 
 function createForm(card = null) {
+  console.log("create form called......", card);
   const form = document.createElement("form");
   form.classList.add("card-form");
 
@@ -86,15 +89,16 @@ function createForm(card = null) {
     e.preventDefault();
     if (editingCard) {
       updateCard(editingCard, questionInput, answerInput);
+    } else {
+      saveCard(questionInput, answerInput);
     }
-    saveCard(questionInput, answerInput);
-
   })
 }
 
 function updateCard(card, questionInput, answerInput) {
   card.querySelector(".question").textContent = questionInput.value;
   card.querySelector(".answer").textContent = answerInput.value;
+  console.log("Updating card answer:", answerInput.value);
   formContainer.classList.add("hidden");
   editingCard = null; // Reset the editingCard variable after updating
 }
@@ -127,8 +131,10 @@ function saveCard(questionInput, answerInput) {
   actionBtns.classList.add("action-btns");
   const editBtn = document.createElement("button");
   editBtn.textContent = "Edit";
+  editBtn.classList.add("edit-btn");
   const deleteBtn = document.createElement("button");
-  deleteBtn.textContent = "Delete"
+  deleteBtn.textContent = "Delete";
+  deleteBtn.classList.add("delete-btn");
   actionBtns.append(editBtn, deleteBtn);
   // front.appendChild(actionBtns);
   front.append(question, info, actionBtns);
@@ -150,6 +156,18 @@ cardContainer.addEventListener("click", function (e) {   // card created dynamic
   if (!card) return;
 
   // Don't flip when Edit/Delete is clicked
+
+  if (e.target.matches(".edit-btn")) {
+    editCard(card);
+    return;
+  }
+  if (e.target.matches(".delete-btn")) {
+    if (confirm("Are you sure you want to delete this card?")) {
+      card.remove();
+      formContainer.classList.add("hidden");
+    }
+    return;
+  }
   if (e.target.closest(".action-btns")) return;
 
   card.classList.toggle("flipped");
@@ -166,14 +184,8 @@ function clearCards() {
 
 function editCard(card) {
   console.log("edit card clicked.......", card);
+  editingCard = card; // Set the editingCard variable to the card being edited
   createForm(card);
-  // const questionInput = document.querySelector(".card-form .form-input:nth-of-type(1)");
-  // const answerInput = document.querySelector(".card-form .form-input:nth-of-type(2)");
-  // questionInput.value = card.querySelector(".question").textContent;
-  // answerInput.value = card.querySelector(".answer").textContent;
-
-
-
 }
 
 
