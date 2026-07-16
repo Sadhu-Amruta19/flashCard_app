@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #002252;
+    color: #e6eef8;
+    padding: 28px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 50px;
+    justify-content: center;
+}
+
+#form-container {
+    background-color: #010f24;
+    color: #fff;
+    padding: 20px;
+    align-items: center;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+    width: 65vmin;
+    margin-left: 640px;
+}
+
+.form-input {
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s;
+
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.form-input:focus {
+    border-color: #007bff;
+}
+
+#newCard {
+    background-color: #fa9209;
+    color: #000;
+    margin-left: 300px;
+    font-weight: bold;
+}
+#clear {
+    margin-left: 20px;
+    color: #fff;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 0.05fr);
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.card {
+    width: 30vmin;
+    height: 15vmin;
+    color: #fff;
+    gap: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+    padding: 20px;
+}
+
+#question {
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+.action-btns {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    justify-content: center;
+}
+#action-btns button {
+    margin-top: 50px;
+}
+
+button {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    padding: 6px 8px;
+    color: #777070;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+p {
+    color: #9e9898;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+.card-form label {
+    font-weight: 600;
+}
+
+.form-input {
+    width: 100%;
+    /* padding: 25px; */
+    font-size: 16px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.save-btn,
+.cancel-btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+}
+
+.save-btn {
+    background: #002252;
+    color: white;
+}
+
+.cancel-btn {
+    border: 2px solid rgba(255, 255, 255, 0.06);
+}
+
+/*  To show answer */
+
+.inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .inner {
+    transform: rotateY(180deg);
+}
+
+.front,
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    backface-visibility: hidden;
+
+    padding: 15px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #002252 transparent;
+}
+
+/* Custom Scrollbar Styles */
+
+.front::-webkit-scrollbar,
+.back::-webkit-scrollbar {
+    width: 6px;
+}
+
+.front::-webkit-scrollbar-track,
+.back::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.front::-webkit-scrollbar-thumb,
+.back::-webkit-scrollbar-thumb {
+    background: #002252;
+    border-radius: 20px;
+}
+
+.front::-webkit-scrollbar-thumb:hover,
+.back::-webkit-scrollbar-thumb:hover {
+    background: #002252;
+}
+
+.back {
+    transform: rotateY(180deg);
+    background-color: #010f24;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .card-container {
+        grid-template-columns: repeat(2, 0.05fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+}

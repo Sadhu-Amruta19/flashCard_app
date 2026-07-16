@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashCard Learning App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h2>FlashCard Learning App</h2>
+    <button id="newCard">+ New Card</button>
+    <button id="clear">Clear All</button>
+
+  </header>
+  <div id="form-container" class="hidden"></div>
+  <main>
+    <div class="card-container">
+      <div class="card">
+        <div class="inner">
+          <div class="front">
+            <div class="question">
+              HTML Stand for?
+            </div>
+            <p>Click to flip</p>
+            <div class="action-btns">
+              <button class="edit-btn">Edit</button>
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+          <div class="back">
+            <div class="answer">HyperText Markup Language</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <div class="inner">
+          <div class="front">
+            <div class="question">
+              Explain the difference between let, const and var in JavaScript.
+            </div>
+            <p>Click to flip</p>
+            <div class="action-btns">
+              <button class="edit-btn">Edit</button>
+              <button class="delete-btn">Delete</button>
+            </div>
+          </div>
+          <div class="back">
+            <div class="answer">let is block-scoped and can be reassigned, const is block-scoped and cannot be
+              reassigned, and var is
+              function-scoped and can be reassigned.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
