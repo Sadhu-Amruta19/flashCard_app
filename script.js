@@ -8,20 +8,20 @@ const deleteBtn = document.querySelector(".delete-btn");
 const formContainer = document.getElementById("form-container");
 const cardContainer = document.querySelector(".card-container");
 
-
+// event listeners for buttons..............
 newCardBtn.addEventListener("click", () => {
   createForm()
 });
 clearBtn.addEventListener("click", clearCards);
-editBtn.addEventListener("click", function (e) {
-  e.preventDefault();
-  const card = e.target.closest(".card");
-  editCard(card);
-});
+// editBtn.addEventListener("click", function (e) {   // no need to add event listener to edit button as it is dynamically created. Instead we can use event delegation on cardContainer
+//   e.preventDefault();
+//   const card = e.target.closest(".card");
+//   editCard(card);
+// });
 
 let editingCard = null; // Variable to keep track of the card being edited
 
-function createForm(card = null) {
+function createForm(card = null) {     // card we set null because we need card parameter for editcard and delete card but no need in new creation of card.
   console.log("create form called......", card);
   const form = document.createElement("form");
   form.classList.add("card-form");
@@ -96,9 +96,12 @@ function createForm(card = null) {
 }
 
 function updateCard(card, questionInput, answerInput) {
+  console.log("Updating card:..........", card);
+  console.log("New question...........:", questionInput);
   card.querySelector(".question").textContent = questionInput.value;
+  console.log("Updating card question:..............", questionInput.value);
   card.querySelector(".answer").textContent = answerInput.value;
-  console.log("Updating card answer:", answerInput.value);
+  console.log("Updating card answer:..............", answerInput.value);
   formContainer.classList.add("hidden");
   editingCard = null; // Reset the editingCard variable after updating
 }
@@ -157,20 +160,21 @@ cardContainer.addEventListener("click", function (e) {   // card created dynamic
 
   // Don't flip when Edit/Delete is clicked
 
-  if (e.target.matches(".edit-btn")) {
+  if (e.target.closest(".edit-btn")) {    // event delegation no need to add event listner on edit button.
+    console.log("edit card clicked.......", card);
     editCard(card);
     return;
   }
-  if (e.target.matches(".delete-btn")) {
+  if (e.target.matches(".delete-btn")) {    // closest and matches are used to find the closest ancestor element that matches the specified selector. In this case, it is used to find the closest ancestor element with the class "delete-btn" to determine if the delete button was clicked.
     if (confirm("Are you sure you want to delete this card?")) {
       card.remove();
+
       formContainer.classList.add("hidden");
     }
     return;
   }
-  if (e.target.closest(".action-btns")) return;
-
   card.classList.toggle("flipped");
+
 
 });
 
